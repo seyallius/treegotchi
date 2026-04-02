@@ -1,0 +1,52 @@
+[package]
+name = "treegotchi"
+description = """
+treegotchi - Feed it a tree structure, watch it grow! 🌱🐣
+
+A Dioxus desktop application that takes an indented folder/file tree
+(like the output of the `tree` command) and creates the actual directory
+structure on disk.
+
+Usage:
+  dx serve --platform desktop
+
+Or with justfile:
+  just dev
+
+Dependencies are kept minimal — only dioxus for UI and rfd for native
+file dialogs. No network access required.
+"""
+version = "0.1.0"
+rust-version = "1.92.0"
+edition = "2024"
+
+authors = ["SeyedAli <seyed.ali.devl@gmail.com>"]
+license = "MIT"
+readme = "README.md"
+homepage = "https://github.com/seyallius/treegotchi"
+repository = "https://github.com/seyallius/treegotchi"
+keywords = ["directory", "tree", "generator", "dioxus", "desktop"]
+categories = ["command-line-utilities", "filesystem", "gui"]
+
+[dependencies]
+dioxus = { version = "0.7.3", features = ["desktop"] }  # Reactive UI framework (desktop renderer)
+
+#rayon = "1.11.0"                                # Parallel operations
+#tokio = { version = "1", features = ["full"] }  # Async operations
+
+#dirs = "6.0.0"      # Platform dirs (Downloads, etc.)
+rfd = "0.17.2"      # Native file dialog (folder picker)
+#walkdir = "2.5.0"   # Traverse directories
+
+#serde = { version = "1", features = ["derive"] }
+#serde_json = "1.0.149"
+
+[profile.release]
+opt-level = "z"    # Optimize for size
+lto = true         # Link-time optimization
+codegen-units = 1  # Single codegen unit for max optimization
+strip = true       # Strip debug symbols
+
+[[bin]]
+name = "treegotchi"
+path = "src/main.rs"

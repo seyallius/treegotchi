@@ -1,0 +1,213 @@
+/* ============================================================================
+   treegotchi — Global Styles
+   ============================================================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", "Fira Code", "Cascadia Code", monospace;
+    background: #0d0d0d;
+    color: #e0e0e0;
+    overflow: hidden;
+}
+
+/* ---- Layout ---- */
+
+.app-container {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    width: 100vw;
+}
+
+.main-content {
+    display: flex;
+    flex: 1;
+    overflow: hidden;
+}
+
+/* ---- Toolbar ---- */
+
+.toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 16px;
+    background: #111;
+    border-bottom: 1px solid #222;
+}
+
+.toolbar-title {
+    font-size: 16px;
+    font-weight: bold;
+    color: #7c73ff;
+}
+
+.toolbar-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.btn {
+    padding: 6px 14px;
+    border-radius: 6px;
+    border: 1px solid #333;
+    background: #1a1a1a;
+    color: #e0e0e0;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.btn:hover {
+    background: #252525;
+    border-color: #555;
+}
+
+.btn-primary {
+    background: #6c63ff;
+    border-color: #6c63ff;
+    color: #fff;
+    font-weight: bold;
+}
+
+.btn-primary:hover {
+    background: #5a52e0;
+}
+
+.btn-primary:disabled {
+    background: #333;
+    border-color: #333;
+    color: #666;
+    cursor: not-allowed;
+}
+
+/* ---- Editor Panel ---- */
+
+.editor-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid #222;
+}
+
+.panel-header {
+    padding: 8px 12px;
+    background: #141414;
+    border-bottom: 1px solid #1e1e1e;
+    font-size: 11px;
+    font-weight: bold;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.editor-textarea {
+    flex: 1;
+    width: 100%;
+    padding: 12px;
+    background: #0d0d0d;
+    color: #c8c8c8;
+    border: none;
+    outline: none;
+    font-family: "Fira Code", "Cascadia Code", monospace;
+    font-size: 13px;
+    line-height: 1.6;
+    resize: none;
+    tab-size: 4;
+}
+
+.editor-textarea::placeholder {
+    color: #444;
+}
+
+/* ---- Preview Panel ---- */
+
+.preview-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.preview-tree {
+    flex: 1;
+    padding: 12px;
+    overflow-y: auto;
+    font-family: "Fira Code", "Cascadia Code", monospace;
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.tree-folder {
+    color: #7c73ff;
+    font-weight: bold;
+}
+
+.tree-file {
+    color: #aaa;
+}
+
+.tree-indent {
+    color: #333;
+    user-select: none;
+}
+
+.tree-error {
+    color: #ff6b6b;
+    font-style: italic;
+    padding: 12px;
+}
+
+.tree-empty {
+    color: #555;
+    font-style: italic;
+    padding: 12px;
+}
+
+/* ---- Status Bar ---- */
+
+.status-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 5px 12px;
+    background: #111;
+    border-top: 1px solid #222;
+    font-size: 11px;
+    color: #666;
+}
+
+.status-success {
+    color: #4ecdc4;
+}
+
+.status-error {
+    color: #ff6b6b;
+}
+
+.status-info {
+    color: #888;
+}
+
+/* ---- Path display ---- */
+
+.path-display {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    background: #0a0a0a;
+    border-bottom: 1px solid #1a1a1a;
+    font-size: 11px;
+    color: #666;
+}
+
+.path-value {
+    color: #4ecdc4;
+    font-family: monospace;
+}
