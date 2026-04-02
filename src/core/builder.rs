@@ -12,10 +12,7 @@ use std::{
 /// Creates folders and files on disk based on parsed tree nodes.
 pub fn build_structure(base_path: &str, nodes: &[TreeNode]) -> io::Result<BuildStats> {
     let mut stats = BuildStats::default();
-
-    // Stack representing current directory path by depth
-    let mut stack: Vec<PathBuf> = Vec::new();
-
+    let mut stack: Vec<PathBuf> = Vec::new(); // Stack representing current directory path by depth
     let base = PathBuf::from(base_path);
 
     for node in nodes {

@@ -78,44 +78,29 @@ fn parse_tree_line(line: &str) -> Option<TreeNode> {
     })
 }
 
-/// Calculates depth from tree-drawing prefix.
+/// Calculates the depth of a tree line by counting 4-character chunks before the connector.
+///
+/// ## Algorithm:
+///
+/// 1. Find the position of the connector (├ or └)
+/// 2. Count how many 4-character chunks fit in the prefix before the connector
+/// 3. Each chunk represents one level of nesting (e.g., "│   " or "    ")
+///
+/// Returns 0 for lines without connectors (root lines).
 fn calculate_tree_depth(line: &str) -> usize {
-    let mut depth = 0;
-    let chars: Vec<char> = line.chars().collect();
-    let mut i = 0;
+    // Find connector position and prefix
+    let Some(connector_pos) = line.find('├').or_else(|| line.find('└')) else {
+        return 0;
+    };
 
-    while i < chars.len() {
-        match chars[i] {
-            '│' | '├' | '└' => {
-                // Check if this is a connector (├── or └──) — that means we found the item
-                if chars[i] == '├' || chars[i] == '└' {
-                    return depth;
-                }
-                // Otherwise it's │ — part of the depth prefix
-                // Skip the "│   " segment (│ + 3 spaces typically)
-                depth += 1;
-                i += 1;
-                // Skip trailing spaces after │
-                while i < chars.len() && chars[i] == ' ' {
-                    i += 1;
-                }
-            }
-            ' ' => {
-                // Could be the spaces in "    " (indent without │)
-                let mut spaces = 0;
-                while i < chars.len() && chars[i] == ' ' {
-                    spaces += 1;
-                    i += 1;
-                }
-                if spaces >= 2 {
-                    depth += spaces / 4;
-                }
-            }
-            _ => break,
-        }
+    if connector_pos == 0 {
+        return 0;
     }
+    let prefix = &line[..connector_pos]; // e.g., "│   " or "│   │   " or "│   └"
 
-    depth
+    // Analyze the prefix in fixed chunks
+    let prefix_count = prefix.chars().count() / 4;
+    prefix_count
 }
 
 /// Extracts the file/folder name from after the last "── " connector.
@@ -240,5 +225,147 @@ mod tests {
 
         assert_eq!(nodes.len(), 2);
         assert!(nodes[0].is_dir); // root should be detected as dir
+    }
+}
+
+#[cfg(test)]
+mod tree_depth_tests {
+    use super::calculate_tree_depth;
+
+    fn run_tree_test(tree: &str, expected: &[usize]) {
+        let lines: Vec<&str> = tree.lines().collect();
+        assert_eq!(lines.len(), expected.len(), "test definition mismatch");
+
+        for (i, line) in lines.iter().enumerate() {
+            let line = *line;
+            let depth = calculate_tree_depth(line);
+            assert_eq!(
+                depth, expected[i],
+                "line {} failed: `{}` expected depth {} but got {}",
+                i, line, expected[i], depth
+            );
+        }
+    }
+
+    // --------------------------------------------- Tests ---------------------------------------------
+
+    #[test]
+    fn simple_tree() {
+        let tree = "\
+project/
+├── cmd/
+│   └── main.go
+├── pkg/
+│   ├── parser/
+│   │   └── parse.go
+│   └── utils.go
+└── README.md";
+
+        let expected = [
+            0, // project/ //todo: should return -1 -> not usize!
+            0, // ├── cmd/
+            1, // │   └── main.go
+            0, // ├── pkg/
+            1, // │   ├── parser/
+            2, // │   │   └── parse.go
+            1, // │   └── utils.go
+            0, // └── README.md
+        ];
+
+        run_tree_test(tree, &expected);
+    }
+
+    #[test]
+    fn branch_closing_spaces() {
+        let tree = "\
+root/
+├── a/
+│   └── a1.txt
+└── b/
+    └── b1.txt";
+
+        let expected = [
+            0, // root/
+            0, // ├── a/
+            1, // │   └── a1.tx
+            0, // └── b/
+            1, //     └── b1.txt"
+        ];
+
+        run_tree_test(tree, &expected);
+    }
+
+    #[test]
+    fn deep_tree() {
+        let tree = "\
+repo/
+├── src/
+│   ├── core/
+│   │   ├── engine/
+│   │   │   └── engine.go
+│   │   └── config.go
+│   └── main.go
+└── LICENSE";
+
+        let expected = [
+            0, // repo/
+            0, // ├── src/
+            1, // │   ├── core/
+            2, // │   │   ├── engine/
+            3, // │   │   │   └── engine.go
+            2, // │   │   └── config.go
+            1, // │   └── main.go
+            0, // └── LICENSE"
+        ];
+
+        run_tree_test(tree, &expected);
+    }
+
+    #[test]
+    fn mixed_pipes_and_spaces() {
+        let tree = "\
+workspace/
+├── services/
+│   ├── api/
+│   │   └── server.go
+│   └── worker/
+│       └── job.go
+└── scripts/
+    └── deploy.sh";
+
+        let expected = [
+            0, // workspace/
+            0, // ├── services/
+            1, // │   ├── api/
+            2, // │   │   └── server.go
+            1, // │   └── worker/
+            2, // │       └── job.go
+            0, // └── scripts/
+            1, //     └── deploy.sh"
+        ];
+
+        run_tree_test(tree, &expected);
+    }
+
+    #[test]
+    fn very_deep() {
+        let tree = "\
+root/
+├── a/
+│   └── b/
+│       └── c/
+│           └── d/
+│               └── e.txt";
+
+        let expected = [
+            0, // root/
+            0, // ├── a/
+            1, // │   └── b/
+            2, // │       └── c/
+            3, // │           └── d/
+            4, // │               └── e.txt"
+        ];
+
+        run_tree_test(tree, &expected);
     }
 }

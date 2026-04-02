@@ -13,20 +13,22 @@ treegotchi/
 ├── Cargo.toml
 ├── justfile
 ├── README.md
-└── src
-    ├── app.rs
-    ├── components
-    │   ├── editor_panel.rs
-    │   ├── mod.rs
-    │   ├── preview_panel.rs
-    │   ├── status_bar.rs
-    │   └── toolbar.rs
-    ├── core
-    │   ├── builder.rs
-    │   ├── mod.rs
-    │   ├── parser.rs
-    │   └── tree_node.rs
-    └── main.rs
+├── src
+│    ├── app.rs
+│    ├── components
+│    │   ├── editor_panel.rs
+│    │   ├── mod.rs
+│    │   ├── preview_panel.rs
+│    │   ├── status_bar.rs
+│    │   └── toolbar.rs
+│    ├── core
+│    │   ├── builder.rs
+│    │   ├── mod.rs
+│    │   ├── parser.rs
+│    │   └── tree_node.rs
+│    └── main.rs
+│
+└── something.txt
 ```
 
 Or:
@@ -51,6 +53,7 @@ Cargo.toml
 Cargo.lock
 justfile
 README.md
+something.txt
 ```
 
 Choose an output folder.
