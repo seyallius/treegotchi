@@ -50,15 +50,6 @@ fn parse_line(line: &str) -> Option<TreeNode> {
 
 /// Parses a line with tree-drawing characters (├── └── │).
 fn parse_tree_line(line: &str) -> Option<TreeNode> {
-    //todo: change the comment
-    // Calculate depth by counting "│   " and connector positions.
-    // Each level of depth is typically represented by "│   " (4 chars) or "    " (4 chars).
-    // //
-    // Example depths:
-    //   "├── file.go"          → depth 0
-    //   "│   ├── sub.go"       → depth 1
-    //   "│   │   └── deep.go"  → depth 2
-
     let depth = calculate_tree_depth(line);
 
     // Extract the name: everything after the last "── "
@@ -84,7 +75,7 @@ fn parse_tree_line(line: &str) -> Option<TreeNode> {
 ///
 /// 1. Find the position of the connector (├ or └)
 /// 2. Count how many 4-character chunks fit in the prefix before the connector
-/// 3. Each chunk represents one level of nesting (e.g., "│   " or "    ")
+/// 3. Since a line with a connector is ALWAYS a child, we add 1 to the base depth.
 ///
 /// Returns 0 for lines without connectors (root lines).
 fn calculate_tree_depth(line: &str) -> usize {
@@ -93,14 +84,13 @@ fn calculate_tree_depth(line: &str) -> usize {
         return 0;
     };
 
-    if connector_pos == 0 {
-        return 0;
-    }
     let prefix = &line[..connector_pos]; // e.g., "│   " or "│   │   " or "│   └"
 
-    // Analyze the prefix in fixed chunks
+    // Analyze the prefix in fixed 4-character chunks
     let prefix_count = prefix.chars().count() / 4;
-    prefix_count
+
+    // Lines with connectors are children, so they start at depth 1.
+    prefix_count + 1
 }
 
 /// Extracts the file/folder name from after the last "── " connector.
@@ -198,18 +188,19 @@ mod tests {
         assert_eq!(nodes.len(), 4);
         assert_eq!(nodes[0].name, "project");
         assert!(nodes[0].is_dir);
+        assert_eq!(nodes[0].depth, 0);
 
         assert_eq!(nodes[1].name, "src");
         assert!(nodes[1].is_dir);
-        assert_eq!(nodes[1].depth, 0);
+        assert_eq!(nodes[1].depth, 1);
 
         assert_eq!(nodes[2].name, "main.rs");
         assert!(!nodes[2].is_dir);
-        assert_eq!(nodes[2].depth, 1);
+        assert_eq!(nodes[2].depth, 2);
 
         assert_eq!(nodes[3].name, "README.md");
         assert!(!nodes[3].is_dir);
-        assert_eq!(nodes[3].depth, 0);
+        assert_eq!(nodes[3].depth, 1);
     }
 
     #[test]
@@ -237,7 +228,6 @@ mod tree_depth_tests {
         assert_eq!(lines.len(), expected.len(), "test definition mismatch");
 
         for (i, line) in lines.iter().enumerate() {
-            let line = *line;
             let depth = calculate_tree_depth(line);
             assert_eq!(
                 depth, expected[i],
@@ -262,14 +252,14 @@ project/
 └── README.md";
 
         let expected = [
-            0, // project/ //todo: should return -1 -> not usize!
-            0, // ├── cmd/
-            1, // │   └── main.go
-            0, // ├── pkg/
-            1, // │   ├── parser/
-            2, // │   │   └── parse.go
-            1, // │   └── utils.go
-            0, // └── README.md
+            0, // project/ (Uses indented parser in reality, calculate_tree_depth returns 0 here safely)
+            1, // ├── cmd/
+            2, // │   └── main.go
+            1, // ├── pkg/
+            2, // │   ├── parser/
+            3, // │   │   └── parse.go
+            2, // │   └── utils.go
+            1, // └── README.md
         ];
 
         run_tree_test(tree, &expected);
@@ -286,10 +276,10 @@ root/
 
         let expected = [
             0, // root/
-            0, // ├── a/
-            1, // │   └── a1.tx
-            0, // └── b/
-            1, //     └── b1.txt"
+            1, // ├── a/
+            2, // │   └── a1.txt
+            1, // └── b/
+            2, //     └── b1.txt
         ];
 
         run_tree_test(tree, &expected);
@@ -309,13 +299,13 @@ repo/
 
         let expected = [
             0, // repo/
-            0, // ├── src/
-            1, // │   ├── core/
-            2, // │   │   ├── engine/
-            3, // │   │   │   └── engine.go
-            2, // │   │   └── config.go
-            1, // │   └── main.go
-            0, // └── LICENSE"
+            1, // ├── src/
+            2, // │   ├── core/
+            3, // │   │   ├── engine/
+            4, // │   │   │   └── engine.go
+            3, // │   │   └── config.go
+            2, // │   └── main.go
+            1, // └── LICENSE"
         ];
 
         run_tree_test(tree, &expected);
@@ -335,13 +325,13 @@ workspace/
 
         let expected = [
             0, // workspace/
-            0, // ├── services/
-            1, // │   ├── api/
-            2, // │   │   └── server.go
-            1, // │   └── worker/
-            2, // │       └── job.go
-            0, // └── scripts/
-            1, //     └── deploy.sh"
+            1, // ├── services/
+            2, // │   ├── api/
+            3, // │   │   └── server.go
+            2, // │   └── worker/
+            3, // │       └── job.go
+            1, // └── scripts/
+            2, //     └── deploy.sh"
         ];
 
         run_tree_test(tree, &expected);
@@ -359,11 +349,11 @@ root/
 
         let expected = [
             0, // root/
-            0, // ├── a/
-            1, // │   └── b/
-            2, // │       └── c/
-            3, // │           └── d/
-            4, // │               └── e.txt"
+            1, // ├── a/
+            2, // │   └── b/
+            3, // │       └── c/
+            4, // │           └── d/
+            5, // │               └── e.txt"
         ];
 
         run_tree_test(tree, &expected);
