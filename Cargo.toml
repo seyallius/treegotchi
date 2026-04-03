@@ -31,15 +31,7 @@ categories = ["command-line-utilities", "filesystem", "gui"]
 [dependencies]
 dioxus = { version = "0.7.3", features = ["desktop"] }  # Reactive UI framework (desktop renderer)
 
-#rayon = "1.11.0"                                # Parallel operations
-#tokio = { version = "1", features = ["full"] }  # Async operations
-
-#dirs = "6.0.0"      # Platform dirs (Downloads, etc.)
 rfd = "0.17.2"      # Native file dialog (folder picker)
-#walkdir = "2.5.0"   # Traverse directories
-
-#serde = { version = "1", features = ["derive"] }
-#serde_json = "1.0.149"
 
 [profile.release]
 opt-level = "z"    # Optimize for size

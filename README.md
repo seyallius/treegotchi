@@ -1,195 +1,135 @@
 # 🌱 treegotchi
 
-Feed it a tree structure, watch it grow.
+**Feed it a tree structure, watch it grow.**
 
-`treegotchi` is a small **Dioxus desktop app** that converts a textual folder tree into a real directory structure on
-disk.
-
-Paste something like this:
-
-```
-treegotchi/
-├── Cargo.lock
-├── Cargo.toml
-├── justfile
-├── README.md
-├── src
-│    ├── app.rs
-│    ├── components
-│    │   ├── editor_panel.rs
-│    │   ├── mod.rs
-│    │   ├── preview_panel.rs
-│    │   ├── status_bar.rs
-│    │   └── toolbar.rs
-│    ├── core
-│    │   ├── builder.rs
-│    │   ├── mod.rs
-│    │   ├── parser.rs
-│    │   └── tree_node.rs
-│    └── main.rs
-│
-└── something.txt
-```
-
-Or:
-
-```
-treegotchi/
-  src/
-    main.rs
-    app.rs
-    components/
-        editor_panel.rs
-        mod.rs
-        preview_panel.rs
-        status_bar.rs
-        toolbar.rs
-    core/
-        builder.rs
-        mod.rs
-        parser.rs
-        tree_node.rs
-Cargo.toml
-Cargo.lock
-justfile
-README.md
-something.txt
-```
-
-Choose an output folder.
-
-Press **Build**.
-
-Boom — the entire structure appears.
+A lightweight Dioxus desktop app that instantly converts textual folder trees into real directory structures on disk.
 
 ---
 
-# Features
+## ✨ Features
 
-• Parses `tree` command output  
-• Supports simple indentation format  
-• Live preview before building  
-• Native folder picker  
-• Extremely small dependency footprint
+- 🎯 **Dual Format Support** — Parses both `tree` command output and simple indentation
+- 👀 **Live Preview** — See your structure before building
+- 📂 **Native File Picker** — Choose output directory with system dialog
+- ⚡ **Instant Creation** — Generates folders and files in milliseconds
+- 🪶 **Minimal Dependencies** — Only Dioxus + rfd, no bloat
 
 ---
 
-# Supported Input Formats
+## 🚀 Quick Start
 
-### Tree CLI style
+### Prerequisites
 
+- Rust 1.92+ with cargo
+- Dioxus CLI (optional): `cargo install dioxus-cli`
+
+### Run
+
+```bash
+# With Dioxus CLI
+dx serve --platform desktop
+
+# Or with cargo
+cargo run --release
 ```
+
+---
+
+## 📝 Usage
+
+1. **Paste** your tree structure into the left editor
+2. **Pick** an output folder using the 📂 button
+3. **Build** and watch your structure materialize! 🌳
+
+### Supported Formats
+
+**Tree CLI Style:**
 project/
 ├── src/
-│   └── main.rs
+│ ├── main.rs
+│ └── lib.rs
 └── Cargo.toml
-```
 
-### Simple indentation
-
-```
+**Simple Indentation:**
 project/
 src/
 main.rs
+lib.rs
 Cargo.toml
-```
 
-Both formats can be mixed.
-
----
-
-# Running
-
-If you use **Dioxus CLI**
-
-`dx serve --platform desktop`
-
-Or with the provided Justfile
-
-`just dev`
+Both formats work seamlessly — even mixed together.
 
 ---
 
-# Example
+## 🏗️ Architecture
 
-Input:
-
-```
-backend/
-cmd/
-server/
-main.go
-internal/
-service/
-user.go
-go.mod
-```
-
-Output:
-
-```
-backend
-├── cmd
-│   └── server
-│       └── main.go
-├── internal
-│   └── service
-│       └── user.go
-└── go.mod
-```
-
----
-
-# Architecture
-
-```
 src/
-main.rs        → window setup
-app.rs         → root state + layout
+├── main.rs # Window setup
+├── app.rs # Root state + layout
+├── components/ # UI layer
+│ ├── editor_panel.rs
+│ ├── preview_panel.rs
+│ ├── toolbar.rs
+│ └── status_bar.rs
+└── core/ # Domain logic
+├── parser.rs # Text → TreeNode
+├── builder.rs # TreeNode → Filesystem
+└── tree_node.rs # Data structures
 
-components/    → UI
-editor_panel
-preview_panel
-toolbar
-status_bar
+Clean separation: **UI → Core → Filesystem**
 
-core/          → domain logic
-parser       → tree text → nodes
-builder      → nodes → filesystem
-tree_node    → data structures
-```
+---
 
-Clear separation:
+## 🎯 Why treegotchi?
 
-```
-UI (Dioxus)
-    ↓
-Core Domain Logic
-    ↓
-Filesystem
+Developers constantly share project structures in:
+
+- GitHub issues & PRs
+- Documentation
+- Architecture diagrams
+- Blog posts & tutorials
+
+**treegotchi** turns those text structures into **real directories instantly** — no manual clicking through folder
+dialogs.
+
+---
+
+## 🛠️ Building
+
+```bash
+# Development
+cargo run
+
+# Optimized release
+cargo build --release
+
+# Bundle for distribution (requires dx CLI)
+dx bundle --release
 ```
 
 ---
 
-# Dependencies
+## 📦 Dependencies
 
-Minimal by design; `dioxus`, `rfd`. Everything else is **Rust std**.
+Kept intentionally minimal:
 
----
+- `dioxus` — Reactive UI framework
+- `rfd` — Native file dialogs
 
-# Why this exists
-
-Developers often paste project structures like this in:
-
-• GitHub issues  
-• documentation  
-• architecture docs  
-• blog posts
-
-`treegotchi` turns those structures into **real directories instantly**.
+Everything else is pure Rust std library.
 
 ---
 
-# License
+## 📄 License
 
-[MIT](./LICENSE)
+MIT — See [LICENSE](./LICENSE) for details.
+
+---
+
+## 🤝 Contributing
+
+Issues and PRs welcome! This is a small focused tool — let's keep it that way.
+
+---
+
+**Made with 💜 by developers, for developers**

@@ -1,42 +1,35 @@
-<!--generate-->
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
-    <!--
-      treegotchi logo — assets/icons/icon.svg
-      512×512 master source for gen_icons.sh
-      Colours: brand purple #6c63ff, deep bg #0f0f1e
-    -->
-
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512"
+     height="512"><!-- treegotchi icon - 512x512 master -->
     <!-- Background -->
     <rect width="512" height="512" rx="96" fill="#0f0f1e"/>
 
-    <!-- Outer ring glow (subtle) -->
-    <circle cx="256" cy="220" r="168" fill="none" stroke="#6c63ff" stroke-width="1.5" opacity="0.20"/>
-    <circle cx="256" cy="220" r="138" fill="none" stroke="#6c63ff" stroke-width="1" opacity="0.10"/>
+    <!-- Glow rings -->
+    <circle cx="256" cy="240" r="160" fill="none" stroke="#6c63ff" stroke-width="2" opacity="0.15"/>
+    <circle cx="256" cy="240" r="130" fill="none" stroke="#6c63ff" stroke-width="1.5" opacity="0.1"/>
 
-    <!-- Download arrow shaft -->
-    <rect x="228" y="80" width="56" height="130" rx="12" fill="#6c63ff"/>
+    <!-- Tree trunk -->
+    <rect x="232" y="180" width="48" height="140" rx="8" fill="#8b7355"/>
 
-    <!-- Arrowhead -->
-    <polygon points="136,210 256,350 376,210" fill="#6c63ff"/>
+    <!-- Foliage layers (triangle tree) -->
+    <polygon points="256,80 140,200 372,200" fill="#4ecdc4" opacity="0.9"/>
+    <polygon points="256,130 160,230 352,230" fill="#45b8b0" opacity="0.85"/>
+    <polygon points="256,170 180,260 332,260" fill="#3da39c" opacity="0.8"/>
 
-    <!-- Mouth / landing plate — two stacked bars -->
-    <rect x="134" y="366" width="244" height="26" rx="13" fill="#6c63ff" opacity="0.65"/>
-    <rect x="166" y="402" width="180" height="18" rx="9" fill="#6c63ff" opacity="0.35"/>
+    <!-- Folder base -->
+    <path d="M 120,320 L 120,420 Q 120,440 140,440 L 372,440 Q 392,440 392,420 L 392,320 Z" fill="#6c63ff"
+          opacity="0.7"/>
 
-    <!-- Orbit dots (accent detail) -->
-    <circle cx="256" cy="56" r="9" fill="#8880ff" opacity="0.55"/>
-    <circle cx="256" cy="384" r="9" fill="#8880ff" opacity="0.45"/>
-    <circle cx="82" cy="220" r="6" fill="#6c63ff" opacity="0.30"/>
-    <circle cx="430" cy="220" r="6" fill="#6c63ff" opacity="0.30"/>
+    <!-- Folder tab -->
+    <path d="M 120,320 L 120,300 Q 120,290 130,290 L 200,290 L 220,310 L 392,310 L 392,320 Z" fill="#7c73ff"
+          opacity="0.8"/>
 
-    <!-- Wordmark -->
-    <text
-            x="256" y="478"
-            text-anchor="middle"
-            font-family="'JetBrains Mono','Fira Code','Courier New',monospace"
-            font-size="52"
-            font-weight="700"
-            letter-spacing="6"
-            fill="#6c63ff">treegotchi
-    </text>
+    <!-- Sparkle accents -->
+    <circle cx="340" cy="120" r="6" fill="#fff" opacity="0.6"/>
+    <circle cx="380" cy="180" r="4" fill="#fff" opacity="0.5"/>
+    <circle cx="140" cy="150" r="5" fill="#fff" opacity="0.55"/>
+
+    <!-- Growth indicator dots -->
+    <circle cx="256" cy="360" r="8" fill="#4ecdc4"/>
+    <circle cx="230" cy="380" r="6" fill="#4ecdc4" opacity="0.7"/>
+    <circle cx="282" cy="380" r="6" fill="#4ecdc4" opacity="0.7"/>
 </svg>
